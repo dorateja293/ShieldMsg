@@ -6,21 +6,21 @@ function Navbar() {
   const { user, logout } = useAuth();
 
   return (
-    <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-5">
-      <Link to="/chat" className="flex items-center gap-3 font-black text-slate-950">
-        <span className="grid h-10 w-10 place-items-center rounded-lg bg-[#25d366] text-white">
-          <MessageCircle size={22} />
+    <header className="app-header">
+      <Link to="/chat" className="app-brand">
+        <span className="brand-icon">
+          <MessageCircle size={20} />
         </span>
-        Chats
+        SentinelChat
       </Link>
-      <nav className="flex items-center gap-2">
+      <nav className="flex items-center gap-1">
         <NavLink className="nav-link" to={`/profile/${user?._id}`}>
           <UserRound size={18} />
-          Contacts
+          <span className="hidden sm:inline">Contacts</span>
         </NavLink>
         <button className="nav-link" onClick={logout} type="button">
           <LogOut size={18} />
-          Logout
+          <span className="hidden sm:inline">Logout</span>
         </button>
       </nav>
     </header>

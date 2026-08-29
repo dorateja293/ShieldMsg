@@ -203,18 +203,22 @@ function ChatWindow({ selectedUser, onConversationActivity, onBackFromChat }) {
   if (!selectedUser) {
     return (
       <section className="flex min-h-0 flex-1 flex-col bg-[#f0f2f5]">
-        <div className="flex flex-1 flex-col items-center justify-center gap-4 border-[#e9edef] px-6 text-center md:border-l">
-          <ShieldCheck className="text-[#8696a0]" size={88} strokeWidth={1} aria-hidden />
-          <div className="max-w-xs">
-            <h2 className="text-[20px] font-medium text-[#41525d]">SentinelChat</h2>
-            <p className="mt-1.5 text-[15px] leading-snug text-[#667781]">Choose a chat from your list to continue.</p>
+        <div className="flex flex-1 flex-col items-center justify-center gap-5 border-[#e9edef] px-6 text-center md:border-l">
+          <div className="rounded-full bg-white p-7 shadow-sm ring-1 ring-[#e9edef]">
+            <ShieldCheck className="text-[#25d366]" size={72} strokeWidth={1.25} />
+          </div>
+          <div className="max-w-sm">
+            <h2 className="text-[28px] font-light text-[#41525d]">SentinelChat</h2>
+            <p className="mt-2 text-[14px] leading-relaxed text-[#667781]">
+              Select a chat to message. Add people from Contacts.
+            </p>
           </div>
         </div>
       </section>
     );
   }
 
-  const subtitle = !connected ? "Connecting…" : typing ? "typing…" : selectedUser.onlineStatus ? "online" : "offline";
+  const subtitle = !connected ? "connecting…" : typing ? "typing…" : selectedUser.onlineStatus ? "online" : "offline";
 
   const searchActive = searchOpen && searchQuery.trim().length > 0;
   const showSearchBar = searchOpen;
@@ -242,7 +246,7 @@ function ChatWindow({ selectedUser, onConversationActivity, onBackFromChat }) {
             <ChatAvatar imageUrl={selectedUser.profilePicture} name={selectedUser.username} size={40} />
             <div className="min-w-0 flex-1 py-0.5">
               <h2 className="truncate text-[16px] font-medium leading-tight text-[#111b21]">{selectedUser.username}</h2>
-              <p className="truncate text-[13px] text-[#667781]">{subtitle}</p>
+              <p className="truncate text-[13px] capitalize text-[#667781]">{subtitle}</p>
             </div>
           </Link>
           <div className="flex shrink-0 items-center">
@@ -276,11 +280,11 @@ function ChatWindow({ selectedUser, onConversationActivity, onBackFromChat }) {
               </button>
               {menuOpen ? (
                 <div
-                  className="absolute right-0 top-full z-30 mt-1 min-w-[180px] overflow-hidden rounded-lg border border-[#e9edef] bg-white py-1 shadow-md"
+                  className="absolute right-0 top-full z-30 mt-1 min-w-[200px] overflow-hidden rounded-lg border border-[#d1d7db] bg-white py-1 shadow-[0_2px_12px_rgba(11,20,26,0.15)]"
                   role="menu"
                 >
                   <Link
-                    className="block px-4 py-2 text-[15px] text-[#111b21] hover:bg-[#f5f6f6]"
+                    className="block px-4 py-2.5 text-[14.5px] text-[#111b21] hover:bg-[#f5f6f6]"
                     role="menuitem"
                     to={`/profile/${selectedUser._id}`}
                     onClick={() => setMenuOpen(false)}
@@ -288,7 +292,7 @@ function ChatWindow({ selectedUser, onConversationActivity, onBackFromChat }) {
                     View contact
                   </Link>
                   <button
-                    className="block w-full px-4 py-2 text-left text-[15px] text-[#111b21] hover:bg-[#f5f6f6]"
+                    className="block w-full px-4 py-2.5 text-left text-[14.5px] text-[#111b21] hover:bg-[#f5f6f6]"
                     role="menuitem"
                     type="button"
                     onClick={() => {
@@ -299,7 +303,7 @@ function ChatWindow({ selectedUser, onConversationActivity, onBackFromChat }) {
                     Search in chat
                   </button>
                   <Link
-                    className="block px-4 py-2 text-[15px] text-[#111b21] hover:bg-[#f5f6f6]"
+                    className="block px-4 py-2.5 text-[14.5px] text-[#111b21] hover:bg-[#f5f6f6]"
                     role="menuitem"
                     to="/notifications"
                     onClick={() => setMenuOpen(false)}
@@ -313,13 +317,13 @@ function ChatWindow({ selectedUser, onConversationActivity, onBackFromChat }) {
         </div>
 
         {showSearchBar ? (
-          <div className="border-t border-[#e9edef] bg-[#f0f2f5] px-2 py-2 sm:px-3">
-            <div className="flex items-center gap-2 rounded-full bg-white px-3 py-2 shadow-sm ring-1 ring-[#e9edef]">
-              <Search className="shrink-0 text-[#54656f]" size={17} strokeWidth={2} />
+          <div className="border-t border-[#e9edef] bg-white px-3 py-2">
+            <div className="flex items-center gap-2 rounded-lg bg-[#f0f2f5] px-3 py-2">
+              <Search className="shrink-0 text-[#54656f]" size={18} />
               <input
                 autoFocus
                 className="min-w-0 flex-1 bg-transparent text-[15px] text-[#111b21] outline-none placeholder:text-[#8696a0]"
-                placeholder="Search messages"
+                placeholder="Search in conversation"
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -345,8 +349,8 @@ function ChatWindow({ selectedUser, onConversationActivity, onBackFromChat }) {
         ) : null}
       </header>
 
-      <div className="wa-chat-pattern min-h-0 flex-1 overflow-y-auto px-2 py-2 sm:px-3 sm:py-3">
-        <div className="mx-auto flex w-full max-w-[720px] flex-col gap-0.5">
+      <div className="wa-chat-pattern min-h-0 flex-1 overflow-y-auto px-2 py-3 sm:px-4">
+        <div className="mx-auto flex w-full max-w-[900px] flex-col gap-1">
           {searchActive && filteredMessages.length === 0 ? (
             <p className="py-8 text-center text-[14px] text-[#667781]">No messages match your search.</p>
           ) : (
@@ -365,12 +369,12 @@ function ChatWindow({ selectedUser, onConversationActivity, onBackFromChat }) {
 
       <footer className="flex-none border-t border-[#d1d7db] bg-[#f0f2f5] px-2 py-2 sm:px-3">
         {sendError ? (
-          <p className="mb-2 rounded-md bg-red-50 px-3 py-1.5 text-center text-[14px] text-red-800">{sendError}</p>
+          <p className="mb-2 rounded-lg bg-red-50 px-3 py-2 text-center text-[13px] font-medium text-red-800">{sendError}</p>
         ) : null}
         {file ? (
-          <div className="mb-2 flex items-center justify-between rounded-lg bg-white px-3 py-2 text-[14px] text-[#111b21] ring-1 ring-[#e9edef]">
-            <span className="truncate">{file.name}</span>
-            <button className="shrink-0 text-[14px] font-medium text-[#008069] hover:underline" onClick={() => setFile(null)} type="button">
+          <div className="mb-2 flex items-center justify-between rounded-xl border border-[#e9edef] bg-white px-3 py-2 text-[14px] text-[#111b21]">
+            <span className="truncate font-medium">{file.name}</span>
+            <button className="shrink-0 text-[13px] font-semibold text-[#008069] hover:underline" onClick={() => setFile(null)} type="button">
               Remove
             </button>
           </div>
@@ -395,7 +399,7 @@ function ChatWindow({ selectedUser, onConversationActivity, onBackFromChat }) {
             />
           </div>
           <button
-            className="mb-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#00a884] text-white transition hover:bg-[#008f72] disabled:cursor-not-allowed disabled:opacity-50 sm:h-12 sm:w-12"
+            className="mb-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#00a884] text-white shadow-sm transition hover:bg-[#008f72] disabled:cursor-not-allowed disabled:opacity-50 sm:h-12 sm:w-12"
             title="Send"
             disabled={isSending}
             type="submit"

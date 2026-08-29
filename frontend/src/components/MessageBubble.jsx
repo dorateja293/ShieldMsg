@@ -41,7 +41,7 @@ function ReadReceipt({ message, mine, peerId }) {
 
 /** One short line only: safe / caution / dangerous */
 function SafetyVerdictBanner({ status, mine }) {
-  const base = "mb-1.5 flex items-center gap-2 rounded-md border px-2 py-1 text-[13px] font-semibold";
+  const base = "mb-1.5 flex items-center gap-2 rounded-md border px-2 py-1.5 text-[13px] font-bold";
 
   if (status === "dangerous") {
     return (
@@ -104,7 +104,7 @@ function FileSafetyRow({ fileResult, mine }) {
           : "border-red-200 bg-red-50 text-red-900";
 
   return (
-    <div className={`mt-1.5 rounded-md border px-2 py-0.5 text-[12px] font-semibold ${box}`} role="status">
+    <div className={`mt-1.5 rounded-md border px-2 py-1 text-[12px] font-bold ${box}`} role="status">
       {label}
     </div>
   );
@@ -117,7 +117,7 @@ function LinkifiedParagraph({ text, mine }) {
     : "font-medium text-[#027eb5] underline decoration-blue-300 underline-offset-2 hover:text-[#026aa1]";
 
   return (
-    <p className="wrap-break-word pr-[52px] text-[15px] leading-[1.42] text-[#111b21] whitespace-pre-wrap">
+    <p className="wrap-break-word pr-[52px] text-[14.2px] leading-[1.45] text-[#111b21] whitespace-pre-wrap">
       {parts.map((part, i) =>
         part.type === "url" ? (
           <a key={i} className={linkClass} href={part.value} rel="noopener noreferrer" target="_blank">
@@ -154,7 +154,7 @@ function MessageBubble({ message, mine, peerId }) {
   return (
     <article className={`flex w-full ${mine ? "justify-end" : "justify-start"}`}>
       <div
-        className={`wa-bubble relative max-w-[min(85%,520px)] rounded-lg px-2 py-1.5 pb-6 shadow-sm ${
+        className={`wa-bubble relative max-w-[min(78%,560px)] rounded-lg px-2 py-1.5 pb-6 shadow-[0_1px_0.5px_rgba(11,20,26,0.13)] ${
           mine ? "rounded-br-sm bg-[#d9fdd3] text-[#111b21]" : "rounded-bl-sm bg-white text-[#111b21]"
         }`}
       >

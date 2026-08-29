@@ -143,5 +143,5 @@ button {
 /* WhatsApp-like chat wallpaper (light) */
 .wa-chat-pattern {
   background-color: #efeae2;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='%23000' fill-opacity='0.022'%3E%3Cpath d='M60 40h20v20H60zm80 0h20v20h-20zm80 0h20v20h-20zM20 100h20v20H20zm80 0h20v20h-20zm80 0h20v20h-20zm80 0h20v20h-20zM60 160h20v20H60zm80 0h20v20h-20zm80 0h20v20h-20zM20 220h20v20H20zm80 0h20v20h-20zm80 0h20v20h-20zm80 0h20v20h-20z'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='%23000' fill-opacity='0.035'%3E%3Cpath d='M60 40h20v20H60zm80 0h20v20h-20zm80 0h20v20h-20zM20 100h20v20H20zm80 0h20v20h-20zm80 0h20v20h-20zm80 0h20v20h-20zM60 160h20v20H60zm80 0h20v20h-20zm80 0h20v20h-20zM20 220h20v20H20zm80 0h20v20h-20zm80 0h20v20h-20zm80 0h20v20h-20z'/%3E%3C/g%3E%3C/svg%3E");
 }

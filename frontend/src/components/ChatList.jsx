@@ -41,7 +41,7 @@ function ChatList({ threads, selectedUser, onSelect, emptyHint }) {
           <input
             aria-label="Search chats"
             className="min-w-0 flex-1 bg-transparent text-[15px] text-[#111b21] outline-none placeholder:text-[#8696a0]"
-            placeholder="Search chats"
+            placeholder="Search or start new chat"
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -51,9 +51,11 @@ function ChatList({ threads, selectedUser, onSelect, emptyHint }) {
 
       <div className="min-h-0 flex-1 overflow-y-auto bg-white">
         {filtered.length === 0 ? (
-          <p className="px-6 py-16 text-center text-[15px] leading-relaxed text-[#667781]">
-            {threads.length === 0 ? emptyHint ?? "No chats yet." : "No results."}
-          </p>
+          <div className="mx-3 my-10 rounded-xl border border-dashed border-[#e9edef] bg-[#fafafa] px-4 py-10 text-center">
+            <p className="text-[14px] leading-relaxed text-[#667781]">
+              {threads.length === 0 ? emptyHint ?? "No chats yet." : "No results."}
+            </p>
+          </div>
         ) : (
           <ul>
             {filtered.map(({ user, preview, previewAt }) => {

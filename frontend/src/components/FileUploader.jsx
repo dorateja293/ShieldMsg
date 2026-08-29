@@ -4,12 +4,10 @@ function FileUploader({ file, onChange, onClear, compact }) {
   if (compact) {
     return (
       <label
-        className={`flex cursor-pointer items-center justify-center rounded-full p-2 transition-colors hover:bg-black/5 ${
-          file ? "text-[#25d366]" : "text-[#54656f]"
-        }`}
-        title="Attach"
+        className={`icon-btn cursor-pointer ${file ? "bg-[var(--color-primary-soft)] text-[var(--color-primary)]" : ""}`}
+        title="Attach file"
       >
-        <Paperclip size={22} strokeWidth={2} />
+        <Paperclip size={20} />
         <input
           accept=".pdf,.apk,.zip,.docx,image/*"
           className="hidden"
@@ -22,7 +20,7 @@ function FileUploader({ file, onChange, onClear, compact }) {
 
   return (
     <div className="flex items-center gap-2">
-      <label className="icon-action cursor-pointer">
+      <label className="icon-btn cursor-pointer">
         <Paperclip size={18} />
         <input
           accept=".pdf,.apk,.zip,.docx,image/*"
@@ -32,7 +30,7 @@ function FileUploader({ file, onChange, onClear, compact }) {
         />
       </label>
       {file ? (
-        <span className="inline-flex min-w-0 items-center gap-2 rounded-lg bg-slate-100 px-3 py-2 text-sm">
+        <span className="inline-flex min-w-0 items-center gap-2 rounded-lg bg-[var(--color-surface-muted)] px-3 py-2 text-sm">
           <span className="truncate">{file.name}</span>
           <button onClick={onClear} type="button">
             <X size={15} />

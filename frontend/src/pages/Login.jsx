@@ -28,18 +28,20 @@ function Login() {
   }
 
   function fieldClass(name) {
-    const base = "field";
-    return fieldErrors[name] ? `${base} ring-2 ring-red-400 focus:ring-red-500` : base;
+    return fieldErrors[name] ? "field ring-2 ring-red-300" : "field";
   }
 
   return (
     <main className="auth-screen">
       <section className="auth-card">
         <div className="brand-lockup">
-          <Shield size={30} />
+          <span className="brand-icon">
+            <Shield size={22} />
+          </span>
           <span>SentinelChat</span>
         </div>
-        <h1>Secure social messaging</h1>
+        <h1>Welcome back</h1>
+        <p className="auth-tagline">Sign in to your secure messenger.</p>
         <form className="grid gap-4" onSubmit={submit} noValidate>
           <div className="grid gap-1">
             <label className="text-sm font-semibold text-slate-700" htmlFor="login-email">
@@ -74,10 +76,15 @@ function Login() {
             {fieldErrors.password ? <p className="text-xs font-medium text-red-600">{fieldErrors.password}</p> : null}
           </div>
           {error ? <p className="text-sm font-semibold text-red-600">{error}</p> : null}
-          <button className="primary-button" type="submit">Login</button>
+          <button className="primary-button" type="submit">
+            Sign in
+          </button>
         </form>
         <p className="text-sm text-slate-500">
-          New here? <Link className="font-bold text-teal-700" to="/register">Create an account</Link>
+          New here?{" "}
+          <Link className="link-accent" to="/register">
+            Create an account
+          </Link>
         </p>
       </section>
     </main>

@@ -12,7 +12,7 @@ const Profile = lazy(() => import("./pages/Profile.jsx"));
 
 function App() {
   return (
-    <Suspense fallback={<div className="grid min-h-screen place-items-center bg-slate-950 text-slate-100">Loading…</div>}>
+    <Suspense fallback={<div className="app-loading">Loading…</div>}>
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />

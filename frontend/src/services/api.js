@@ -4,6 +4,7 @@ import { logoutSocket } from "./socket.js";
 
 const api = axios.create({
   baseURL: getApiBaseUrl(),
+  timeout: 15_000,
   // JWT is sent via Authorization header; cookies are not required for auth.
   withCredentials: false
 });

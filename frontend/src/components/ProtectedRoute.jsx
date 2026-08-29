@@ -5,7 +5,7 @@ function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
 
   if (loading) {
-    return <div className="grid min-h-screen place-items-center bg-slate-950 text-slate-100">Loading SentinelChat...</div>;
+    return <div className="app-loading">Loading SentinelChat…</div>;
   }
 
   if (!user) {
